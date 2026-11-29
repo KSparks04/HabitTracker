@@ -24,7 +24,7 @@ jobs:
 
       - name: Run Backend Tests
         working-directory: ./HabitTracker
-        run: ./mvn test
+        run: ./mvnw test
 
       # 2. Test Frontend (Node)
       - name: Set up Node.js
@@ -43,7 +43,7 @@ jobs:
   docker-build-push:
     needs: test-and-lint
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
