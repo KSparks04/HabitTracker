@@ -7,7 +7,7 @@ COPY habit_tracker_frontend/ ./
 RUN npm run build
 
 
-FROM maven:3.9-eclipse-temurin-17 AS backend-builder
+FROM maven:3.9-eclipse-temurin-21 AS backend-builder
 WORKDIR /app/HabitTracker
 COPY HabitTracker/pom.xml ./
 COPY HabitTracker/.mvn .mvn
@@ -23,7 +23,7 @@ COPY --from=frontend-builder /app/habit_tracker_frontend/dist /app/HabitTracker/
 RUN ./mvnw clean package -DskipTests
 
 
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=backend-builder /app/HabitTracker/target/*.jar app.jar
 
