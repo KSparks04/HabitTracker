@@ -14,10 +14,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.security.Principal;
-import java.time.DayOfWeek;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.time.*;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -27,12 +24,20 @@ import java.util.stream.Collectors;
 
 @Service
 public class HabitLogService {
-    @Autowired
-    private HabitRepository habitRepository;
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    private HabitLogRepository habitLogRepository;
+
+    private final HabitRepository habitRepository;
+
+    private final UserRepository userRepository;
+
+    private final HabitLogRepository habitLogRepository;
+
+    private final Clock clock;
+    public HabitLogService(HabitRepository habitRepository, UserRepository userRepository,HabitLogRepository habitLogRepository,Clock clock) {
+        this.habitRepository = habitRepository;
+        this.userRepository = userRepository;
+        this.habitLogRepository = habitLogRepository;
+        this.clock = clock;
+    }
 
     public List<HabitLogDto> findAllHabitLogs(Long id, String email) {
         User user = userRepository.findByEmail(email)
@@ -253,7 +258,7 @@ public class HabitLogService {
                 .sorted(Comparator.reverseOrder())
                 .toList();
 
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(clock);
         DayOfWeek weekStart = DayOfWeek.SUNDAY;
 
         LocalDate startDate =  today.with(TemporalAdjusters.previousOrSame(weekStart));

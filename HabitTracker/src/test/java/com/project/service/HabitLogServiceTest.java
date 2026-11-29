@@ -20,8 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.*;
 import java.util.List;
 import java.util.Optional;
 
@@ -41,8 +40,14 @@ class HabitLogServiceTest {
     private User user;
     private Habit habit;
     private String email = "test@example.com";
+    private Clock fixedClock;
     @BeforeEach
     void setUp() {
+        fixedClock = Clock.fixed(
+                Instant.parse("2026-11-25T12:00:00Z"),
+                ZoneOffset.UTC
+        );
+        habitLogService = new HabitLogService(habitRepository,userRepository,habitLogRepository,fixedClock);
 //        user = mock(User.class);
 //        when(user.getId()).thenReturn(1L);
 //
