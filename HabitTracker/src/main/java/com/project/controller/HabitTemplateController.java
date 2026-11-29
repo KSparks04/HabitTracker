@@ -15,8 +15,11 @@ import java.util.List;
 
 @CrossOrigin(origins = "http://localhost:5173")
 public class HabitTemplateController {
-    @Autowired
+
     private HabitTemplateService habitTemplateService;
+    public HabitTemplateController(HabitTemplateService habitTemplateService) {
+        this.habitTemplateService = habitTemplateService;
+    }
 
     @GetMapping("/api/templates")
     public ResponseEntity<List<HabitTemplate>> getAllHabitTemplates() {

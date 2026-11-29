@@ -94,7 +94,7 @@ public class HabitLogService {
         List<HabitLogDto> responseDtos =  new ArrayList<>();
         for (HabitLog habitLog : logs) {
             HabitLogDto habitLogDto = new HabitLogDto();
-            habitLogDto.setHabitId(habitLog.getId());
+            habitLogDto.setHabitId(habitLog.getHabit().getId());
             habitLogDto.setCompletedDate(habitLog.getCompletedDate());
             habitLogDto.setTitle(habitLog.getHabit().getTitle());
             habitLogDto.setIconName(habitLog.getHabit().getIconName());
@@ -191,7 +191,7 @@ public class HabitLogService {
         List<HabitLogDto> responseDtos =  new ArrayList<>();
         for (HabitLog habitLog : logs) {
             HabitLogDto habitLogDto = new HabitLogDto();
-            habitLogDto.setHabitId(habitLog.getId());
+            habitLogDto.setHabitId(habitLog.getHabit().getId());
             habitLogDto.setCompletedDate(habitLog.getCompletedDate());
             habitLogDto.setTitle(habitLog.getHabit().getTitle());
             habitLogDto.setIconName(habitLog.getHabit().getIconName());
@@ -228,6 +228,7 @@ public class HabitLogService {
         if (existingLog.isPresent()) {
             HabitLog habitLog = existingLog.get();
             HabitLogDto logDto = new HabitLogDto();
+            logDto.setId(habitLog.getId());
             logDto.setNote(habitLog.getNotes());
             return logDto;
 
@@ -269,6 +270,10 @@ public class HabitLogService {
     public int calculateLongestStreak(Long habitDtoId){
         List<HabitLog> logs = habitLogRepository.findByHabitIdOrderByCompletedDateDesc(habitDtoId);
         if(logs.isEmpty()){return 0;}
+
+
+//        logs.forEach(log ->
+//                System.out.println(log.getCompletedDate()));
         List<LocalDate> dates = logs.stream()
                 .map(log -> log.getCompletedDate().toLocalDate())
                 .distinct()

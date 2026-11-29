@@ -10,8 +10,12 @@ import java.util.List;
 
 @Service
 public class HabitTemplateService {
-    @Autowired
-    private HabitTemplateRepository habitTemplateRepository;
+    private final HabitTemplateRepository habitTemplateRepository;
+
+    public HabitTemplateService(
+            HabitTemplateRepository habitTemplateRepository) {
+        this.habitTemplateRepository = habitTemplateRepository;
+    }
     public List<HabitTemplate> getAllHabitTemplates() {
         return  habitTemplateRepository.findAll();
     }

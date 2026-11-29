@@ -48,6 +48,14 @@ public class HabitController {
         String habit = habitService.deleteHabitForUser(id,userEmail);
         return new ResponseEntity<>(habit, HttpStatus.OK);
     }
+
+    /**
+     * Deprecated method, Method is now implemented in HabitLogController
+     * @param habitDto
+     * @param id
+     * @param principal
+     * @return
+     */
     @PostMapping("/api/habits/{id}/toggle")
     public ResponseEntity<HabitDto> toggleUserHabit(@RequestBody  HabitDto habitDto,@PathVariable Long id ,Principal principal) {
         String userName = principal.getName();

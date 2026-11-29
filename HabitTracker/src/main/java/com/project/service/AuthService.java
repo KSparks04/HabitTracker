@@ -53,6 +53,7 @@ public class AuthService {
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt =  tokenProvider.generateToken(authentication);
         UserResponse userResponse = new UserResponse(registerRequest.getUsername(), registerRequest.getEmail());
+        log.debug("Registered: ",jwt);
         return new JwtResponse(jwt,userResponse);
 
 

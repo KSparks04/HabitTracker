@@ -120,7 +120,7 @@ export function RecentHabits(){
         try {
             const token = localStorage.getItem("token");
             console.log(habitData);
-            const response = await fetch("/api/habits/logs/notes", {
+            const response = await fetch("/api/habits/logs/notes/create", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

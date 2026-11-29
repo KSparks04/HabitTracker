@@ -49,9 +49,9 @@ public class HabitLogController {
         return new ResponseEntity<>(logs,HttpStatus.OK);
     }
     @GetMapping("/api/habit/logs/current-streak")
-    public ResponseEntity<Integer> getCurrentHabitLogs(HabitLogDto habitLogDto,Principal principal) {
+    public ResponseEntity<Integer> getCurrentHabitLogs(@RequestParam Long habitId,Principal principal) {
         String userEmail = principal.getName();
-        int currentStreak = habitLogService.calculateCurrentStreak(habitLogDto.getHabitId());
+        int currentStreak = habitLogService.calculateCurrentStreak(habitId);
         return new ResponseEntity<>(currentStreak,HttpStatus.OK);
     }
     @GetMapping("/api/habit/logs/longest-streak")
@@ -61,7 +61,15 @@ public class HabitLogController {
         List<HabitLogDto> logs= habitLogService.getLongestHabits(user.get().getId());
         return new ResponseEntity<>(logs,HttpStatus.OK);
     }
-    @GetMapping("/api/habit/logs/{habitId}")
+
+    /**
+     * Unverified method. Its use is currently unknown.
+     * @param habitId
+     * @param startDate
+     * @param endDate
+     * @return
+     */
+    @GetMapping("/api/habit/logs/range/{habitId}")
     public ResponseEntity<List<HabitLog>> getLogsForDateRange(@PathVariable Long habitId,@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate, @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate){
         List<HabitLog> logs =  habitLogRepository.findByHabit_User_IdAndCompletedDateBetween(habitId, startDate, endDate);
         return new ResponseEntity<>(logs,HttpStatus.OK);
@@ -93,7 +101,7 @@ public class HabitLogController {
 
         return new ResponseEntity<>(habitLogDto,HttpStatus.OK);
     }
-    @PostMapping("/api/habits/logs/notes")
+    @PostMapping("/api/habits/logs/notes/create")
     public ResponseEntity<Void> addNotes(Principal principal, @RequestBody HabitLogDto habitLogDto){
         String userEmail = principal.getName();
         habitLogService.addLogNote(habitLogDto,userEmail);

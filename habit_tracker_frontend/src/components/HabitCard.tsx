@@ -53,6 +53,8 @@ export function HabitCard({name: initialName, iconName, frequencySet, color, onH
             iconName: icon,
             frequency: frequency,
             color: color,
+            currentStreak:0,
+            longestStreak:0,
 
 
         }
