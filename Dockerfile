@@ -1,5 +1,5 @@
 
-FROM node:18-alpine AS frontend-builder
+FROM node:22-alpine AS frontend-builder
 WORKDIR /app/habit_tracker_frontend
 COPY habit_tracker_frontend/package*.json ./
 RUN npm ci
