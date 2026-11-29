@@ -797,7 +797,13 @@ class HabitLogServiceTest {
                         log(2L, today.atTime(18, 0), habit),
                         log(3L, today.minusDays(1).atTime(8, 0), habit)
                 ));
+        System.out.println("MOCK LOG COUNT: " +
+                habitLogRepository.findByHabitIdOrderByCompletedDateDesc(1L).size());
 
+        System.out.println("FIXED DATE: " + LocalDate.now(fixedClock));
+
+        System.out.println("SERVICE RESULT: " +
+                habitLogService.calculateDaysOutofWeeks(1L));
         assertEquals(2, habitLogService.calculateDaysOutofWeeks(10L));
     }
     @Test
