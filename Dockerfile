@@ -13,14 +13,13 @@ COPY HabitTracker/pom.xml ./
 COPY HabitTracker/.mvn .mvn
 COPY HabitTracker/mvnw ./
 # Download dependencies first to leverage caching
-RUN chmod +x mvnw
-RUN ./mvnw dependency:go-offline
+RUN mvn dependency:go-offline
 COPY HabitTracker/src ./src
 
 # Copy built React files into Spring Boot's static resources folder so Spring can serve the UI
 COPY --from=frontend-builder /app/habit_tracker_frontend/dist /app/HabitTracker/src/main/resources/static
 
-RUN ./mvnw clean package -DskipTests
+RUN mvn clean package -DskipTests
 
 
 FROM eclipse-temurin:21-jre-alpine
