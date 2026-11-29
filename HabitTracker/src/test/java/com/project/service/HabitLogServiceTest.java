@@ -790,7 +790,7 @@ class HabitLogServiceTest {
 
     @Test
     void calculateDaysOutofWeeksCountsDistinctDatesOnly() {
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(fixedClock);
         when(habitLogRepository.findByHabitIdOrderByCompletedDateDesc(10L))
                 .thenReturn(List.of(
                         log(1L, today.atTime(8, 0), habit),
