@@ -24,7 +24,7 @@ jobs:
 
       - name: Run Backend Tests
         working-directory: ./HabitTracker
-        run: ./mvnw test
+        run: ./mvn test
 
       # 2. Test Frontend (Node)
       - name: Set up Node.js
