@@ -13,6 +13,7 @@ COPY HabitTracker/pom.xml ./
 COPY HabitTracker/.mvn .mvn
 COPY HabitTracker/mvnw ./
 # Download dependencies first to leverage caching
+RUN chmod +x mvnw
 RUN ./mvnw dependency:go-offline
 COPY HabitTracker/src ./src
 
