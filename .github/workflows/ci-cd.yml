@@ -2,9 +2,9 @@ name: CI/CD Pipeline - Habit Tracker
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "master" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "master" ]
 
 jobs:
   test-and-lint:
@@ -54,9 +54,6 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v5
         with:
@@ -64,26 +61,3 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/habit-tracker:latest
-
-  deploy:
-    needs: docker-build-push
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy via SSH to Production Server
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            docker pull ${{ secrets.DOCKER_USERNAME }}/habit-tracker:latest
-            docker stop habit-app || true
-            docker rm habit-app || true
-            docker run -d \
-              --name habit-app \
-              -p 8080:8080 \
-              -e SPRING_DATASOURCE_URL=${{ secrets.PROD_DB_URL }} \
-              -e SPRING_DATASOURCE_USERNAME=${{ secrets.PROD_DB_USER }} \
-              -e SPRING_DATASOURCE_PASSWORD=${{ secrets.PROD_DB_PASSWORD }} \
-              --restart always \
-              ${{ secrets.DOCKER_USERNAME }}/habit-tracker:latest
