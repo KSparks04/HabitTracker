@@ -47,7 +47,7 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
+        config.setAllowedOrigins(List.of("http://localhost:5173","https://habitual-hqc2gphwgwc7bgbp.canadaeast-01.azurewebsites.net/"));
 
         config.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "PATCH",
@@ -72,6 +72,13 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable()) // Disable CSRF for stateless REST APIs
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // No sessions
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(
+                                "/",
+                                "/index.html",
+                                "/assets/**",
+                                "/favicon.ico",
+                                "/vite.svg"
+                        ).permitAll()
                         .requestMatchers("/api/auth/**").permitAll() // Allow register and login endpoints publicly
                         .requestMatchers("/api/templates/**").permitAll() // Optional: allow templates publicly
                         .requestMatchers("/error").permitAll()
