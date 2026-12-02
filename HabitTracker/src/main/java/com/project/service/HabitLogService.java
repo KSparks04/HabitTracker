@@ -153,7 +153,7 @@ public class HabitLogService {
             dto.setId(habit.getId());
             dto.setTitle(habit.getTitle());
             dto.setStreak(calculateCurrentStreak(habit.getId())); // Your streak method!
-
+            dto.setIconName(habit.getIconName());
 
             List<String> completedDates = logs.stream()
                     .filter(log -> log.getHabit().getId().equals(habit.getId()))

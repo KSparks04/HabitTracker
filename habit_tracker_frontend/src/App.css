@@ -1,0 +1,22 @@
+
+
+.habit-calendar .has-log-dot {
+    position: relative;
+}
+
+.habit-calendar .has-log-dot::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+}
+
+/* Keep the dot visible on selected dates */
+.habit-calendar .react-datepicker__day--selected::after {
+    background-color: white;
+}

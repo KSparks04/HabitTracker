@@ -5,6 +5,7 @@ import * as React from "react";
 import {MdOutlineAccountCircle} from "react-icons/md";
 import {VscSignOut} from "react-icons/vsc";
 import {IoList} from "react-icons/io5";
+import Checkmark from "../assets/checkmark.png";
 export function NavBar(){
     // const scrollTo = (id) => {
     //     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -21,7 +22,7 @@ export function NavBar(){
 
     return (
         <div className={" flex flex-row justify-evenly items-center text-xl bg-accent p-4 duration-200 ease-in-out"}>
-            <h1 className={"font-semibold text-3xl text-black font-sans "}>Habitual</h1>
+            <h1 className={"flex gap-1 items-center font-semibold text-3xl text-black font-sans "}>Habitual <img className={"w-9 h-8"} src={Checkmark}/></h1>
             <NavLink className={"nav-elem transition-transform duration-200 ease-in rounded-xl p-2 font-semibold hover:bg-bg hover:text-text-main"} to={"/"}>Dashboard</NavLink>
 
             <NavLink className={"nav-elem transition-transform duration-200 ease-in  rounded-xl p-2 font-semibold hover:bg-bg hover:text-text-main"} to={"/my-stats"}>Habit Stats</NavLink>

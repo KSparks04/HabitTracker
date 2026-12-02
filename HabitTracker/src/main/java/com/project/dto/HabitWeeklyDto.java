@@ -15,6 +15,7 @@ public class HabitWeeklyDto {
         private Long id;
         private String title;
         private int streak;
+        private String iconName;
         private List<String> completedDates;
 
 }

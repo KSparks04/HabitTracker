@@ -234,18 +234,19 @@ export function RecentHabits(){
             {selectedHabit && createPortal( (<div className={"fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-in fade-in duration-200"}>
                 <div className={"w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl dark:bg-zinc-900 "}>
                     <h3>Add Notes</h3>
-                    <div>
-                        <SelectedIconComponent/>
+                    <div className={"flex"}>
+                        <SelectedIconComponent className={"w-6 h-6"}/>
                         <p>{selectedHabit.title}</p>
                     </div>
 
 
                     <form onSubmit={handleSubmit}>
 
-                        <div className={"flex"}>
+                        <div className={"flex items-center"}>
                             <p>Notes</p>
-                            <CiCircleInfo />
+                            <CiCircleInfo className={"w-7 h-7"} />
                         </div>
+                        <p className={"text-red-500 text-xs"}>Warning: If you have already added a note for today, it will be overwritten</p>
                         <textarea className={"bg-white"}  rows={4} cols={40} onChange={(e)=>{setNotes(e.target.value)}} ></textarea>
                         <button type="submit">Save Note</button>
                     </form>

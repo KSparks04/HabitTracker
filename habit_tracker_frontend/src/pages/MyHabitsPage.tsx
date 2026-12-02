@@ -21,6 +21,8 @@ export function MyHabitsPage(){
     const [note, setNote] = useState("");
     const [noteDateName, setNoteDateName] = useState("");
 
+
+
     // const navigate = useNavigate();
     useEffect(() => {
         const fetchHabits = async()=>{
@@ -34,17 +36,45 @@ export function MyHabitsPage(){
                         Authorization: `Bearer ${token}`
                     }
                 });
-                if (response.ok) {
-
-                    const data = await response.json();
-                    console.log(data);
-                    setHabits(data);
-
-
-
-                } else {
-                    console.error("Failed to load habits");
+                if(!response.ok){
+                    throw new Error("Failed to fetch habits.");
                 }
+                const data = await response.json();
+                const habitsWithLogs = await Promise.all(
+                    data.map(async(habit)=>{
+                        const responseLogs = await fetch(`/api/habit/logs/${habit.id}`,{
+                            method:"GET",
+                            headers: {
+
+                                Authorization: `Bearer ${token}`
+                            }
+                        });
+                        if(!responseLogs.ok){
+                            throw new Error("Failed to fetch habits.");
+                        }
+                        const habitLogs = await responseLogs.json();
+                        const completedDates = new Set(
+                            habitLogs.map((log) => {
+                                const date = new Date(log.completedDate);
+
+                                return [
+                                    date.getFullYear(),
+                                    String(date.getMonth() + 1).padStart(2, "0"),
+                                    String(date.getDate()).padStart(2, "0")
+                                ].join("-");
+                            })
+                        );
+
+                        return {
+                            ...habit,
+                            completedDates
+                        };
+                    })
+                );
+                setHabits(habitsWithLogs);
+
+
+
             } catch (err) {
                 console.error("Network error:", err);
                 alert("Could not connect to the backend server.");
@@ -52,6 +82,7 @@ export function MyHabitsPage(){
 
         }
         fetchHabits();
+
     }, []);
     useEffect(() => {
         const fetchHabitNote = async()=>{
@@ -71,10 +102,17 @@ export function MyHabitsPage(){
                     const data = await response.json();
                     console.log(data);
                     if(data.error === "NO LOG FOR DATE"){
+                        setNoteDateName("Unavailable");
                         setNote("No note for this date");
                     }else{
-                        setNote(data.note);
                         setNoteDateName(format(selectedDate, "EEE"));
+                        console.log(data.note);
+                        if(data.note === null){
+                            setNote("No note for this date");
+                        }else {
+                            setNote(data.note);
+                        }
+
                     }
 
 
@@ -154,8 +192,36 @@ export function MyHabitsPage(){
 
                         {openNotes === habit.id && <div className={"bg-white border w-full  rounded-xl p-4 shadow-sm flex flex-col gap-2 my-2 transition-all"}>
                             <p className={"font-semibold text-black"}>Select Date to View Notes</p>
-                            <DatePicker showIcon  toggleCalendarOnIconClick selected={selectedDate} onChange={setSelectedDate} className="w-full px-3 py-2 text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg text-zinc-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-500"/>
-                            <p className={"text-black"}><span className={"font-semibold"}>{noteDateName}:</span> {note}</p>
+
+                            <DatePicker
+                                inline
+                                selected={selectedDate}
+                                onChange={(date) => {
+                                    if (date) setSelectedDate(date);
+                                }}
+                                dayClassName={(date) => {
+                                    const dateString = [
+                                        date.getFullYear(),
+                                        String(date.getMonth() + 1).padStart(2, "0"),
+                                        String(date.getDate()).padStart(2, "0"),
+                                    ].join("-");
+
+                                    return habit.completedDates.has(dateString)
+                                        ? "has-log-dot"
+                                        : undefined;
+                                }}
+                                calendarClassName="habit-calendar"
+                                className="w-full"
+                            />
+
+                            {note !== "" && (
+                                <p className="text-black ">
+                                    <span className="font-semibold">{noteDateName}:</span>{" "}
+                                    {note}
+                                </p>
+                            )}
+
+
                         </div>}
                     </div>
                 )
