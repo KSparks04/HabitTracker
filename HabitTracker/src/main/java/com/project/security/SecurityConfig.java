@@ -77,7 +77,9 @@ public class SecurityConfig {
                                 "/index.html",
                                 "/assets/**",
                                 "/favicon.ico",
-                                "/vite.svg"
+                                "/vite.svg",
+                                "/register",
+                                "/login"
                         ).permitAll()
                         .requestMatchers("/api/auth/**").permitAll() // Allow register and login endpoints publicly
                         .requestMatchers("/api/templates/**").permitAll() // Optional: allow templates publicly
