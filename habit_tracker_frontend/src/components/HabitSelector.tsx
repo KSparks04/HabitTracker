@@ -14,6 +14,8 @@ interface HabitSelectorProps {
 export function HabitSelector({onClose, onHabitCreated}: HabitSelectorProps) {
 
     const [habitTemplates, setHabitTemplates] = useState([]);
+    const [query, setQuery] = useState("");
+    const [categories, setCategories] = useState([]);
 
     const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
     const [openNewHabit, setOpenNewHabit] = useState(false);
@@ -35,15 +37,46 @@ export function HabitSelector({onClose, onHabitCreated}: HabitSelectorProps) {
                 alert("Could not connect to the backend server.");
             }
         }
+        async function fetchCategories() {
+            try {
+                const response = await fetch("/api/templates/categories");
+                if (response.ok) {
+
+                    const data = await response.json();
+                    setCategories(data);
+
+
+                } else {
+                    alert("Failed to send form");
+                }
+            } catch (err) {
+                console.error("Network error:", err);
+                alert("Could not connect to the backend server.");
+            }
+        }
+
 
         fetchTemplates();
+        fetchCategories();
     }, [])
+    const filtered = habitTemplates.filter(item =>
+        item.category.toLowerCase().includes(query?.toLowerCase()??"")||
+        item.title.toLowerCase().includes(query.toLowerCase())
+    );
+
 
     return (
-        <div className={"select-div shadow-lg w-full max-w-60 md:max-w-80 flex flex-col gap-1 rounded-xl"}>
+        <div className={"select-div shadow-lg w-full max-w-60 md:max-w-80 flex flex-col gap-1 rounded-xl max-h-[70vh]"}>
             <h2 className={"text-2xl"}>Add a Habit</h2>
-            <div className={"overflow-scroll overflow-x-hidden"}>
-                {habitTemplates.map((template) => {
+            <input
+                type="text"
+                placeholder="Search..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+            />
+            <div className={"overflow-scroll overflow-x-hidden min-h-0"}>
+
+                {filtered.map((template) => {
                     const IconComponent = (Icons as any)[template.iconName] || Icons.HelpCircle;
                     return (
                         <div key={template.id}>

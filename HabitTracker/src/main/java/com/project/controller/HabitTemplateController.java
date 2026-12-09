@@ -31,4 +31,8 @@ public class HabitTemplateController {
         List<HabitTemplate> habitTemplates = habitTemplateService.getHabitTemplatesByCategory(name);
         return new ResponseEntity<>(habitTemplates, HttpStatus.OK);
     }
+    @GetMapping("/api/templates/categories")
+    public ResponseEntity<List<String>> getHabitTemplatesCategories() {
+        return new ResponseEntity<>(habitTemplateService.getHabitTemplatesCategories(), HttpStatus.OK);
+    }
 }

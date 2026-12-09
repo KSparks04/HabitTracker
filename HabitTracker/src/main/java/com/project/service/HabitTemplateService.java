@@ -22,5 +22,8 @@ public class HabitTemplateService {
     public  List<HabitTemplate> getHabitTemplatesByCategory(String category) {
         return habitTemplateRepository.findByCategory(category);
     }
+    public List<String> getHabitTemplatesCategories(){
+        return habitTemplateRepository.findAllCategories();
+    }
 }
 
