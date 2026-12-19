@@ -101,7 +101,7 @@ export function HabitSelector({onClose, onHabitCreated}: HabitSelectorProps) {
                                     <div
                                         className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-zinc-900 ">
                                         <HabitCard onHabitCreated ={onHabitCreated} name={template.title} iconName={template.iconName}
-                                                   frequencySet={template.default_frequency} color={""}/>
+                                                   frequencySet={template.default_frequency} initialColor={""}/>
 
                                         <button
                                             onClick={() => setSelectedTemplate(null)}
@@ -134,7 +134,7 @@ export function HabitSelector({onClose, onHabitCreated}: HabitSelectorProps) {
 
 
                         <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-zinc-900">
-                            <HabitCard onHabitCreated ={onHabitCreated} name={""} iconName={""} frequencySet={""} color={""}/>
+                            <HabitCard onHabitCreated ={onHabitCreated} name={""} iconName={""} frequencySet={""} initialColor={""}/>
 
                             <button
                                 onClick={() => setOpenNewHabit(false)}

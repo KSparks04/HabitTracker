@@ -18,6 +18,7 @@ public class HabitLogDto {
     private String title;
     private String iconName;
     private String frequency;
+    private String color;
     private List<LocalDateTime> completedDates;
     private LocalDateTime completedDate;
     private Integer streak;

@@ -174,7 +174,7 @@ export function MyHabitsPage(){
                 return (
                     <div key={habit.id} className={"flex flex-col gap-2 items-center justify-center w-full"}>
                         <div className={"flex gap-2 items-center justify-center w-full"}>
-                            <IconComponent className=" w-7 h-7 text-blue-600" />
+                            <IconComponent className=" w-7 h-7 text-blue-600" color={habit.color} />
                             <p className={"text-lg text-black"}>{habit.title}</p>
                             <div className={"ml-auto flex items-center gap-1"}>
                                 <button className={" text-black hover:text-primary-hover"} onClick={()=>setOpenNotes(habit.id)}>Notes</button>

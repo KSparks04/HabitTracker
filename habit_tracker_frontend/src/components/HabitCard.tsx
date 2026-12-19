@@ -4,17 +4,21 @@ import * as Icons from 'lucide-react';
 import {FaChevronDown, FaChevronUp} from "react-icons/fa";
 import {useNavigate} from "react-router-dom";
 import {toast} from 'react-toastify';
+import { HexColorPicker } from "react-colorful";
+
+
+
 import "../css/HabitCard.css";
 
 interface Card {
     name: string,
     iconName: string,
     frequencySet: string,
-    color: string,
+    initialColor: string,
     onHabitCreated?: (newHabit) => void
 }
 
-export function HabitCard({name: initialName, iconName, frequencySet, color, onHabitCreated}: Card) {
+export function HabitCard({name: initialName, iconName, frequencySet, initialColor, onHabitCreated}: Card) {
     const navigate = useNavigate();
     const [name, setName] = useState(initialName || "");
     const [icon, setIcon] = useState(iconName || 'Home');
@@ -28,10 +32,13 @@ export function HabitCard({name: initialName, iconName, frequencySet, color, onH
         setFrequency(freq);
 
     }
+    const [color, setColor] = useState("#aabbcc");
+
     useEffect(() => {
         setName(initialName || '');
         setIcon(iconName || 'Home');
         setFrequency(frequencySet || 'DAILY');
+        setColor(initialColor || "#aabbcc");
     }, [initialName, iconName, frequencySet]);
 
     // console.log("Props received:", {
@@ -116,17 +123,20 @@ export function HabitCard({name: initialName, iconName, frequencySet, color, onH
                             onChange={(e) => setName(e.target.value)}
                             className="habit-card-input border p-1 rounded"
                         />
+
                     </div>
+                    <HexColorPicker color={color} onChange={setColor} />
                     {openIconSelect && <IconSelector selectedIcon={icon} onSelect={(newIcon) => setIcon(newIcon)}/>}
                     <div onClick={() => setFrequencyOpen(!frequencyOpen)}>
                         {!frequencyOpen ? (
-                            <div className={"flex gap-1"}>
+                            <div className={"flex items-center gap-1"}>
                                 <h4>Frequency</h4>
                                 <FaChevronDown/>
                                 <p>{frequency}</p>
                             </div>
                         ) : (
                             <div>
+
                                 <div className={"flex gap-1"}>
                                     <h4>Frequency</h4>
                                     <FaChevronUp/>
@@ -136,6 +146,7 @@ export function HabitCard({name: initialName, iconName, frequencySet, color, onH
                                     <div onClick={() => handleFrequencySet("DAILY")}><p>Daily</p></div>
                                     <div onClick={() => handleFrequencySet("WEEKLY")}><p>Weekly</p></div>
                                 </div>
+
                             </div>
 
                         )}

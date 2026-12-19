@@ -6,17 +6,18 @@ import {useNavigate} from "react-router-dom";
 import {toast} from 'react-toastify';
 import "../css/HabitCard.css";
 import {IoMdClose} from "react-icons/io";
+import {HexColorPicker} from "react-colorful";
 
 interface Card {
     id: number;
     name: string,
     iconName: string,
     frequencySet: string,
-    color: string,
+    initialColor: string,
      onHabitClose?: (habit) => void
 }
 
-export function EditHabitCard({id,name: initialName, iconName, frequencySet, color, onHabitClose}: Card) {
+export function EditHabitCard({id,name: initialName, iconName, frequencySet, initialColor, onHabitClose}: Card) {
     const navigate = useNavigate();
     const [name, setName] = useState(initialName || "");
     const [icon, setIcon] = useState(iconName || 'Home');
@@ -24,6 +25,7 @@ export function EditHabitCard({id,name: initialName, iconName, frequencySet, col
     const SelectedIconComponent = (Icons as any)[icon] || Icons.HelpCircle;
     const [frequencyOpen, setFrequencyOpen] = useState(false);
     const [frequency, setFrequency] = useState<string>(frequencySet || "DAILY");
+    const [color, setColor] = useState("#aabbcc");
 
     const handleFrequencySet = (freq: string) => {
         setFrequencyOpen(false);
@@ -34,6 +36,7 @@ export function EditHabitCard({id,name: initialName, iconName, frequencySet, col
         setName(initialName || '');
         setIcon(iconName || 'Home');
         setFrequency(frequencySet || 'DAILY');
+        setColor(initialColor || "#aabbcc");
     }, [initialName, iconName, frequencySet]);
 
     // console.log("Props received:", {
@@ -115,6 +118,7 @@ export function EditHabitCard({id,name: initialName, iconName, frequencySet, col
                             className="habit-card-input border p-1 rounded"
                         />
                     </div>
+                    <HexColorPicker color={color} onChange={setColor} />
                     {openIconSelect && <IconSelector selectedIcon={icon} onSelect={(newIcon) => setIcon(newIcon)}/>}
                     <div onClick={() => setFrequencyOpen(!frequencyOpen)}>
                         {!frequencyOpen ? (

@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import { endOfWeek, format, startOfWeek} from "date-fns";
 
 import * as Icons from "lucide-react";
+import {ContributionGrid} from "../components/ContributionGrid.tsx";
 
 
 export function StatsPage(){
@@ -74,17 +75,17 @@ export function StatsPage(){
 // }
     if (loading) return <div className="text-center p-8 text-slate-400">Loading stats...</div>;
     return(
-        <div className={"flex transition-all duration-300 ease-in-out "}>
+        <div className={"grid grid-cols-2 transition-all duration-300 ease-in-out "}>
             <div className={"transition-transform duration-200 ease-in hover:scale-105 shadow-md rounded-xl max-w-xs md:max-w-sm w-full m-3 bg-surface hover:bg-accent "}>
                 <h2 className="text-2xl font-bold m-4 mb-4 text-black">Weekly Habit Breakdown</h2>
                 <div className={"grid grid-cols-2 gap-2 p-2"}>
                     {weeklyData.map((item,index) => {
                         const IconComponent = (Icons as any)[item.iconName] || Icons.HelpCircle;
                         return (
-                            <div key={index} className={"flex bg-off-purple shadow-sm w-45 h-20 flex-col items-center justify-start p-1 rounded-lg"}>
+                            <div key={index} className={"flex bg-off-purple shadow-sm w-45 max-h-[30vh] flex-col items-center justify-start p-1 rounded-lg"}>
                                 <div className={"flex items-center justify-center gap-1"}>
-                                    <h3 className={"text-xl text-left text-black font-medium"}>{item.title}</h3>
-                                    <IconComponent className=" w-5 h-5 text-text-main"/>
+                                    <h3 className={"text-lg text-left text-black font-medium"}>{item.title}</h3>
+                                    <IconComponent className=" w-6 h-6 text-text-main" color={item.color}/>
                                 </div>
                                 <span className={"text-black text-lg font-medium"}>{item.streak}/7</span>
 
@@ -110,6 +111,7 @@ export function StatsPage(){
                 </div>
 
             </div>
+            <ContributionGrid/>
 
 
         </div>

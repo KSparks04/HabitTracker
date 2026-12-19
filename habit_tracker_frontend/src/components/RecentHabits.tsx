@@ -224,7 +224,7 @@ export function RecentHabits(){
                         </div>
 
                         {habit?.completedDates.includes(todayString)&&
-                           <button className={"max-w-xs w-full"} onClick={()=>setSelectedHabitId(habit.id)}>Add Notes</button>}
+                           <button className={"max-w-xs w-full text-black"} onClick={()=>setSelectedHabitId(habit.id)}>Add Notes</button>}
                     </div>)
                 })}
 

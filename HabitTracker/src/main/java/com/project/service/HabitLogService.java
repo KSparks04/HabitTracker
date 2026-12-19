@@ -49,6 +49,7 @@ public class HabitLogService {
             habitdto.setId(habitLog.getId());
             habitdto.setHabitId(habitLog.getHabit().getId());
             habitdto.setCompletedDate(habitLog.getCompletedDate());
+            habitdto.setColor(habitLog.getHabit().getColor());
             habitLogDtos.add(habitdto);
         }
         return habitLogDtos;
@@ -104,6 +105,7 @@ public class HabitLogService {
             habitLogDto.setTitle(habitLog.getHabit().getTitle());
             habitLogDto.setIconName(habitLog.getHabit().getIconName());
             habitLogDto.setFrequency(habitLog.getHabit().getFrequency());
+            habitLogDto.setColor(habitLog.getHabit().getColor());
             responseDtos.add(habitLogDto);
         }
         return responseDtos;
@@ -177,6 +179,7 @@ public class HabitLogService {
             dto.setTitle(habit.getTitle());
             dto.setStreak(calculateDaysOutofWeeks(habit.getId())); // Your streak method!
             dto.setIconName(habit.getIconName());
+            dto.setColor(habit.getColor());
             List<String> completedDates = logs.stream()
                     .filter(log -> log.getHabit().getId().equals(habit.getId()))
                     .map(log -> log.getCompletedDate().toLocalDate().toString())

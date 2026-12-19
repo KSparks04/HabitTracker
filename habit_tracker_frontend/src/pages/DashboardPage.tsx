@@ -202,7 +202,7 @@ export function DashboardPage() {
                                          className={" bg-lavender w-full rounded-xl max-w-2xs md:max-w-xs flex flex-col md:flex-row items-center justify-center"}>
                                         <div
                                             className={"icon m-2 p-2 rounded-full flex shrink-0 items-center justify-center"}>
-                                            <IconComponent className=" w-7 h-7 text-text-main"/>
+                                            <IconComponent className=" w-7 h-7 text-text-main" color={habitData.color}/>
                                         </div>
                                         <p className={"text-black text-lg font-medium"}>{habitData.title}</p>
 
