@@ -82,7 +82,9 @@ class AuthServiceTest {
         registerRequest.setPassword("password");
         when(userRepository.existsByEmail(registerRequest.getEmail())).thenReturn(true);
         JwtResponse response = authService.registerUser(registerRequest);
-        assertEquals(new JwtResponse(null, null), response);
+        JwtResponse expected = new JwtResponse(null, null);
+        expected.setError("INVALID CREDENTIALS");
+        assertEquals(expected, response);
 
     }
     @Test
@@ -126,6 +128,8 @@ class AuthServiceTest {
         loginRequest.setPassword("password");
         when(userRepository.existsByEmail(loginRequest.getEmail())).thenReturn(false);
         JwtResponse response =  authService.authenticateUser(loginRequest);
-        assertEquals(new JwtResponse(null, null), response);
+       JwtResponse expected = new JwtResponse(null, null);
+       expected.setError("INVALID CREDENTIALS");
+        assertEquals(expected, response);
     }
 }
