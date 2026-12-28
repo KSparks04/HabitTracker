@@ -12,6 +12,7 @@ export function RegisterPage(){
     }>({username:'', email:'', password:''});
     const [errors, setErrors] = useState<{username:string,email:string,password:string}>({username:"", email: "",password:""});
     const {login} = useAuth();
+    const[errorReg,setErrorReg]=useState("");
     const handleSubmit = async (e:{preventDefault:()=>void}) => {
         e.preventDefault();
         if(validate()){
@@ -27,13 +28,18 @@ export function RegisterPage(){
 
                     const data = await response.json();
                     if(!data.token){
-                        navigate('/register',{replace:true});
+                        if(data.error === "INVALID CREDENTIALS"){
+                            setErrorReg("Invalid email address or password");
+                        }
+                        // navigate('/register',{replace:true});
                         return;
                     }
                     login(data.user,data.token);
                     navigate('/',{replace:true, state:{username:userData.username}});
                 } else {
                     alert("Failed to send form");
+
+
                 }
             } catch (err) {
                 console.error("Network error:", err);
@@ -84,6 +90,7 @@ export function RegisterPage(){
 
             <form onSubmit={handleSubmit} className={"form-login mt-2 bg-surface shadow-md max-w-md md:max-w-lg w-full rounded-lg p-4 flex flex-col items-center"}>
                 <h3 className={"text-black font-bold text-xl"}>Register</h3>
+                {errorReg && (<span className={"text-black bg-accent p-1 rounded-xl font-semibold"}>{errorReg}</span>)}
                 <div className={"flex flex-col justify-center items-center w-60 gap-2 mt-3"}>
                     <input type={"text"}value={userData.username} placeholder={"YourUsername"} className={"rounded-lg border border-b-text-muted border-[1.5px] w-full px-3.5"} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUserData({
                     ...userData,

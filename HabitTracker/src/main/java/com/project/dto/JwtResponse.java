@@ -8,6 +8,7 @@ public class JwtResponse {
     private String token;
     private String type;
     private UserResponse user;
+    private String error;
 
     public JwtResponse(String token, UserResponse user) {
         this.token = token;

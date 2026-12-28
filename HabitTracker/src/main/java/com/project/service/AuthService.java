@@ -41,7 +41,9 @@ public class AuthService {
     public JwtResponse registerUser(RegisterRequest registerRequest) {
         if (userRepository.existsByEmail(registerRequest.getEmail())) {
 
-            return new JwtResponse(null,null);
+            JwtResponse resp = new JwtResponse(null,null);
+            resp.setError("INVALID CREDENTIALS");
+            return resp;
         }
         String encodedPassword = passwordEncoder.encode(registerRequest.getPassword());
         User user = new User();
@@ -54,15 +56,18 @@ public class AuthService {
         String jwt =  tokenProvider.generateToken(authentication);
         UserResponse userResponse = new UserResponse(registerRequest.getUsername(), registerRequest.getEmail());
         log.debug("Registered: ",jwt);
-        return new JwtResponse(jwt,userResponse);
+        JwtResponse resp =  new JwtResponse(jwt,userResponse);
+        resp.setError("VALID CREDENTIALS");
+        return resp;
 
 
     }
     public JwtResponse authenticateUser(LoginRequest loginRequest){
         System.out.println(loginRequest);
         if (!userRepository.existsByEmail(loginRequest.getEmail())) {
-
-            return new JwtResponse(null,null);
+            JwtResponse resp = new JwtResponse(null,null);
+            resp.setError("INVALID CREDENTIALS");
+            return resp;
         }
         try {
             Authentication authentication = authenticationManager.authenticate(
@@ -82,13 +87,17 @@ public class AuthService {
 
 
             UserResponse userResponse = new UserResponse(actualUsername, loginRequest.getEmail());
-
-            return new JwtResponse(jwt, userResponse);
+            JwtResponse resp =  new JwtResponse(jwt,userResponse);
+            resp.setError("VALID CREDENTIALS");
+            return resp;
 
         } catch (Exception e) {
             System.err.println("AUTHENTICATION FAILED: " + e.getMessage());
             e.printStackTrace(); // This will print the full stack trace to your console
-            throw new RuntimeException("Invalid email or password");
+//            throw new RuntimeException("Invalid email or password");
+            JwtResponse resp = new JwtResponse(null,null);
+            resp.setError("INVALID CREDENTIALS");
+            return resp;
         }
     }
 }
