@@ -12,10 +12,11 @@ export default defineConfig({
               name: 'Habitual',
               short_name: 'Habitual',
               description: 'Your personal habit tracking and analytics platform.',
-              theme_color: '#1e293b',
-              background_color: '#0f172a',
+              theme_color: '#bf94ff',
+              background_color: '#d0afff',
               display: 'standalone',
               start_url: '/',
+              scope:'/',
               icons: [
                   {
                       src: '/pwa-192x192.png',
