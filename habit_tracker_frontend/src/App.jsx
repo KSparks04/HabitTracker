@@ -12,7 +12,7 @@ import {MyHabitsPage} from "./pages/MyHabitsPage.tsx";
 import {StatsPage} from "./pages/StatsPage.tsx";
 
 function App() {
-  const [count, setCount] = useState(0);
+
   const { user } = useAuth();
   return (
     <>
@@ -30,8 +30,7 @@ function App() {
             theme="light"
             transition={Bounce}
         />
-        {/* Same as */}
-        <ToastContainer />
+
         <Routes>
             <Route
                 path="/"
