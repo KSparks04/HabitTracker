@@ -114,9 +114,16 @@ export function RegisterPage(){
 
                 <button type="submit" className={"text-black font-semibold bg-accent hover:bg-lavender p-2 rounded-lg mt-3 w-30"}>Register</button>
             </form>
-            <NavLink to={"/login"}>
-                <p className={"text-black"}>Already have an account? Log in</p>
-            </NavLink>
+            {/*<NavLink to={"/login"}>*/}
+            {/*    <p className={"text-black"}>Already have an account? Log in</p>*/}
+            {/*</NavLink>*/}
+            <button
+                type="button"
+                onClick={() => navigate("/login")}
+                className="text-black"
+            >
+                Already have an account? Log in
+            </button>
         </div>
     )
 }

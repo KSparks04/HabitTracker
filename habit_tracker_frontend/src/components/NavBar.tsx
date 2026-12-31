@@ -17,13 +17,21 @@ export function NavBar(){
         e.preventDefault();
         logout();
         navigate("/",{replace:true});
-        window.location.reload();
+
     }
+    const mediaQuery = window.matchMedia("(max-width: 425px)");
+    const isSmallScreen = mediaQuery.matches;
+
+
+
 
     return (
-        <div className={" flex flex-row justify-evenly items-center text-xl bg-accent p-2 md:p-4 duration-200 ease-in-out"}>
-            <h1 className={"flex gap-1 items-center font-semibold text-3xl text-black font-sans "}>Habitual <img className={"w-9 h-8"} src={Checkmark}/></h1>
-            <NavLink className={"nav-elem transition-transform duration-200 ease-in rounded-xl p-2 font-semibold hover:bg-bg hover:text-text-main"} to={"/"}>Dashboard</NavLink>
+        <div className={" flex flex-row justify-evenly items-center text-xl bg-accent p-4 duration-200 ease-in-out"}>
+            {isSmallScreen ? (
+                <h1 className={"flex  items-center font-semibold text-2xl md:text-3xl text-black font-sans "}>H <img className={"w-6 h-5 md:w-9 md:h-8"} src={Checkmark}/></h1>
+            ) : (<h1 className={"flex gap-1 items-center font-semibold text-2xl md:text-3xl text-black font-sans "}>Habitual <img className={"w-6 h-5 md:w-9 md:h-8"} src={Checkmark}/></h1>)}
+
+            <NavLink className={"nav-elem transition-transform duration-200 ease-in rounded-xl p-2 font-semibold hover:bg-bg hover:text-text-main "} to={"/"}>Dashboard</NavLink>
 
             <NavLink className={"nav-elem transition-transform duration-200 ease-in  rounded-xl p-2 font-semibold hover:bg-bg hover:text-text-main"} to={"/my-stats"}>Habit Stats</NavLink>
             {/*<NavLink className={"nav-elem"} to={"/login"}>Login</NavLink>*/}
